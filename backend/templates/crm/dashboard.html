@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Welcome back! This is rendered purely in HTML/CSS via Django Templates.</p>
+    </div>
+    <div class="header-actions">
+        <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> Add Lead</a>
+    </div>
+</header>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-info">
+            <span class="stat-title">Total Leads</span>
+            <h3 class="stat-value">{{ total_leads }}</h3>
+            <span class="stat-subtitle text-success">Live from DB</span>
+        </div>
+        <div class="stat-icon bg-primary-light text-primary"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info">
+            <span class="stat-title">Opportunities</span>
+            <h3 class="stat-value">{{ total_opps }}</h3>
+            <span class="stat-subtitle text-success">Live from DB</span>
+        </div>
+        <div class="stat-icon bg-info-light text-info"><i class="fas fa-briefcase"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info">
+            <span class="stat-title">Won Opportunities</span>
+            <h3 class="stat-value">{{ won_opps }}</h3>
+            <span class="stat-subtitle text-success">Live from DB</span>
+        </div>
+        <div class="stat-icon bg-success-light text-success"><i class="fas fa-trophy"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info">
+            <span class="stat-title">Revenue (Won)</span>
+            <h3 class="stat-value">${{ revenue }}</h3>
+            <span class="stat-subtitle text-success">Live from DB</span>
+        </div>
+        <div class="stat-icon bg-warning-light text-warning"><i class="fas fa-dollar-sign"></i></div>
+    </div>
+</div>
+{% endblock %}

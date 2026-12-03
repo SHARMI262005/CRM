@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Accounts</h1>
+        <p class="subtitle">Manage your CRM accounts (Server-Side Rendered HTML)</p>
+    </div>
+    <div class="header-actions">
+        <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> Add Account</a>
+    </div>
+</header>
+
+<div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead style="background: rgba(0,0,0,0.02); border-bottom: 1px solid #eee;">
+            <tr>
+                <th style="padding: 16px; font-weight: 600;">Account ID</th>
+                <th style="padding: 16px; font-weight: 600;">Account Name</th>
+                <th style="padding: 16px; font-weight: 600;">Industry</th>
+                <th style="padding: 16px; font-weight: 600;">City</th>
+                <th style="padding: 16px; font-weight: 600;">Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for acc in accounts %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 16px;">{{ acc.account_id }}</td>
+                <td style="padding: 16px; font-weight: 600; color: var(--primary);">{{ acc.display_name }}</td>
+                <td style="padding: 16px;">{{ acc.industry }}</td>
+                <td style="padding: 16px;">{{ acc.city }}</td>
+                <td style="padding: 16px;">{{ acc.account_type }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 32px; text-align: center; color: var(--text-muted);">No accounts found. Create one!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

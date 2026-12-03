@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Database & static artifacts
+db.sqlite3
+staticfiles/
+media/
+
+# Logs & QA outputs
+output.txt
+test_results.txt
+qa_results*.json
+
+# OS generated files
+Thumbs.db

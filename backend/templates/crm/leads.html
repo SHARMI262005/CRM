@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Leads</h1>
+        <p class="subtitle">Manage incoming prospects (Server-Side Rendered HTML)</p>
+    </div>
+    <div class="header-actions">
+        <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> Add Lead</a>
+    </div>
+</header>
+
+<div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead style="background: rgba(0,0,0,0.02); border-bottom: 1px solid #eee;">
+            <tr>
+                <th style="padding: 16px; font-weight: 600;">Lead ID</th>
+                <th style="padding: 16px; font-weight: 600;">Company Name</th>
+                <th style="padding: 16px; font-weight: 600;">Contact Name</th>
+                <th style="padding: 16px; font-weight: 600;">Source</th>
+                <th style="padding: 16px; font-weight: 600;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 16px;">{{ lead.lead_id }}</td>
+                <td style="padding: 16px; font-weight: 600; color: var(--primary);">{{ lead.company_name }}</td>
+                <td style="padding: 16px;">{{ lead.contact_name }}</td>
+                <td style="padding: 16px;">{{ lead.source }}</td>
+                <td style="padding: 16px;">
+                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; background: var(--info-light); color: var(--info);">
+                        {{ lead.status }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 32px; text-align: center; color: var(--text-muted);">No leads found. Create one!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
